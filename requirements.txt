@@ -1,0 +1,18 @@
+# Windows client setup (run these commands from the project folder):
+#   py -3.12 -m venv .venv
+#   .\.venv\Scripts\python.exe -m pip install --upgrade pip
+#   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+#
+# Start the app from this folder:
+#   .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+# Then open http://127.0.0.1:8000 in a browser.
+
+fastapi==0.165.2
+uvicorn==0.55.0
+openpyxl==3.1.5
+PyYAML==6.0.4
+lxml==6.1.3
+docxtpl==0.20.2
+python-multipart==0.0.34
+pydantic==2.14.4
+python-docx==1.2.0

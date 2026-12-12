@@ -1,0 +1,80 @@
+default_excel_path: "Data_Feeding.xlsx_updated.xlsx"
+output_dir: "output"
+templates_dir: "templates"
+default_template: "payment_order_template.docx"
+entry_staging_sheet: "New_Entries"
+
+case_prefix:
+  default: "OA (IIu)/MCC/"
+  presets:
+    - "OA (IIu)/MCC/"
+    - "OA (IIu)/"
+    - "MA/"
+    - "RA/"
+    - ""
+
+bank_defaults:
+  suitors_account_no: "42831274963"
+  bank_name: "State Bank of India,"
+  bank_branch: "THE International,"
+  bank_address: "16 Maharshi Karve Road, Churchgate, Mumbai – 400 020."
+  signatory_name: "Prakash Parmar"
+  signatory_title: "Additional Registrar"
+  bench_code: "RCT BB"
+  bench_city: "RCT Mumbai"
+  respondent_prefix: "UOI/G.M. "
+  default_intimation_date: "NA"
+
+# Ordered by search priority when looking up a Case No.
+sheets:
+  - name: "Single_App"
+    layout: "wide_multi_applicant"
+    header_row: 3
+    data_start_row: 4
+    enabled: true
+    notes: "Primary master register (2 applicants per row + multi-row for 3+ beneficiaries)"
+
+  - name: "Sheet1"
+    layout: "row_per_beneficiary"
+    header_row: 3
+    data_start_row: 4
+    enabled: true
+    notes: "Row-per-beneficiary register"
+
+  - name: "Sheet2"
+    layout: "transposed_column"
+    label_col: 3
+    data_start_col: 4
+    enabled: true
+    notes: "Transposed column-per-case register"
+
+auto_discover_future_sheets: true
+
+# Flexible header aliases (lowercase normalized) so minor typos or future column renames still work
+header_aliases:
+  case_no: ["case no.", "case no", "case number", "oa no", "oa no."]
+  respondent_railway: ["respondent railway", "respondent", "railway"]
+  date_of_decree: ["date of decree", "decree date", "judgment date", "judgement date"]
+  decreed_amount: ["decreed amount", "decree amount"]
+  interest_amount: ["amount of interest on money", "interest amount", "interest"]
+  total_deposited: ["the amount deposited by the respondent railway along with interest", "total deposited", "deposited amount"]
+  date_of_deposit: ["date of deposit of money by the respondent railway", "date of deposit", "deposit date"]
+  utr_no: ["utr no.", "utr no", "utr"]
+  total_beneficiaries: ["total number of beneficiaries", "total beneficiaries", "beneficiaries"]
+  verification_date: ["verification date"]
+  address: ["address", "applicant address"]
+  advocate: ["applicant advocate", "advocate", "advocate details"]
+
+  # Single-applicant row headers (Sheet1 style)
+  applicant_name: ["name of the applicant", "applicant name"]
+  account_no: ["account no.", "account no", "bank account no."]
+  bank_name: ["bank name"]
+  branch_name: ["branch name"]
+  ifsc_code: ["ifsc code", "ifsc"]
+  aadhar: ["aadhar card", "aadhar", "aadhaar"]
+  pan: ["pan card", "pan"]
+  neft: ["neft"]
+  fdr: ["fdr", "fd"]
+  total_compensation: ["total compensation", "amount payable"]
+  compensation_type: ["type of compensastion", "type of compensation", "compensation type"]
+  judgement_text: ["judgement text", "judgment text"]
